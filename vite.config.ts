@@ -8,6 +8,6 @@ export default defineConfig({
     // Remove this `apply` property to enable devtools for build as well
     apply: "serve",
   },
-  base: "/tushar-kadam-n.github.io",
+  base: "/",
   plugins: [react(), tailwindcss()],
 });
