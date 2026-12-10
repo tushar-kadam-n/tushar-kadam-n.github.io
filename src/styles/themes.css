@@ -1,0 +1,257 @@
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-background: #f7f8fa;
+  --color-background-secondary: #eef1f5;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-text: #152033;
+  --color-text-secondary: #42516a;
+  --color-text-muted: #626f83;
+  --color-accent: #465cf5;
+  --color-accent-hover: #3447d2;
+  --color-border: #dce2ea;
+  --color-divider: #e8ecf1;
+  --color-input: #ffffff;
+  --color-hover: #f0f2ff;
+  --color-focus: #3447d2;
+  --color-success: #16794b;
+  --color-error: #bd3344;
+  --color-accent-soft: #e9edff;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-background: #0c111b;
+  --color-background-secondary: #111a28;
+  --color-surface: #151f2f;
+  --color-surface-elevated: #1b2739;
+  --color-text: #f2f5fb;
+  --color-text-secondary: #c1ccdc;
+  --color-text-muted: #91a0b5;
+  --color-accent: #9aa8ff;
+  --color-accent-hover: #b8c1ff;
+  --color-border: #2a3749;
+  --color-divider: #202d3f;
+  --color-input: #111a28;
+  --color-hover: #202a4b;
+  --color-focus: #b8c1ff;
+  --color-success: #6bd6a0;
+  --color-error: #ff8997;
+  --color-accent-soft: #202a4b;
+}
+
+:root {
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --text-display: clamp(2.5rem, 7vw, 4.75rem);
+  --text-section: clamp(1.875rem, 4vw, 2.75rem);
+  --text-subheading: clamp(1.1875rem, 2vw, 1.5rem);
+  --text-body: 1rem;
+  --text-secondary: 0.9375rem;
+  --text-label: 0.75rem;
+  --weight-regular: 400;
+  --weight-medium: 550;
+  --weight-semibold: 650;
+  --line-body: 1.7;
+  --line-heading: 1.08;
+  --content-width: 70rem;
+  --content-width-narrow: 50rem;
+  --section-space: clamp(4rem, 9vw, 7rem);
+  --page-padding: clamp(1rem, 5vw, 3rem);
+  --radius-card: 1.125rem;
+  --radius-button: 0.75rem;
+  --transition-fast: 160ms ease;
+  --transition-theme: 220ms ease;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: calc(100% - var(--page-padding) - var(--page-padding));
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.container--narrow {
+  max-width: var(--content-width-narrow);
+}
+
+.type-display {
+  margin: 0;
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+.type-section {
+  margin: 0;
+  font-size: var(--text-section);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.045em;
+  line-height: var(--line-heading);
+}
+
+.type-subheading {
+  margin: 0;
+  font-size: var(--text-subheading);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.025em;
+}
+
+.type-body {
+  font-size: var(--text-body);
+  line-height: var(--line-body);
+}
+
+.type-secondary {
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--line-body);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  max-width: 42rem;
+}
+
+.section-heading--center {
+  margin-inline: auto;
+  justify-items: center;
+  text-align: center;
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section--compact {
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+.button,
+.theme-toggle {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.button {
+  padding: 0.75rem 1.125rem;
+}
+
+.button:hover,
+.theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
+.button:focus-visible,
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.button--primary {
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+.button--primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.button--secondary {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.button--secondary:hover {
+  border-color: var(--color-accent);
+  background: var(--color-hover);
+}
+
+.theme-toggle {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 0.625rem 0.875rem;
+}
+
+.theme-toggle svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.surface-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  transition:
+    background-color var(--transition-theme),
+    border-color var(--transition-theme),
+    color var(--transition-theme);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .button:hover,
+  .theme-toggle:hover {
+    transform: none;
+  }
+}
