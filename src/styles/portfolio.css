@@ -331,9 +331,14 @@ section[id] {
 }
 
 .hero-secondary-actions .hero-shortcut {
-  text-decoration: underline;
+  text-decoration: none;
   text-decoration-thickness: 1px;
   text-underline-offset: .22em;
+}
+
+.hero-secondary-actions .hero-shortcut:hover,
+.hero-secondary-actions .hero-shortcut:focus-visible {
+  text-decoration-line: underline;
 }
 
 .hero-aside {
@@ -1482,7 +1487,7 @@ section[id] {
 
 .education-milestone__year {
   flex: 0 0 auto;
-  color: var(--color-accent);
+  color: var(--color-text-muted);
   font: 700 .72rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
@@ -1520,8 +1525,8 @@ section[id] {
 }
 
 .education-milestone__metadata .is-emphasis {
-  color: var(--color-accent);
-  font-weight: 700;
+  color: var(--color-text-secondary);
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2852,7 +2857,6 @@ section[id] {
 .hero-tech--realm {
   top: 35%;
   right: .1rem;
-  color: var(--color-accent-secondary);
 }
 
 .hero-tech--realm::after,
@@ -2922,7 +2926,7 @@ section[id] {
 }
 
 .story-item.is-open {
-  border-color: var(--color-accent-secondary);
+  border-color: color-mix(in srgb, var(--color-accent) 38%, var(--color-border));
   background: var(--color-surface);
 }
 
@@ -2953,7 +2957,7 @@ section[id] {
 
 .story-number {
   align-self: start;
-  color: var(--color-accent-secondary);
+  color: var(--color-accent);
   font: 600 clamp(1.7rem, 3vw, 2.5rem)/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   letter-spacing: -.08em;
 }
@@ -2965,7 +2969,7 @@ section[id] {
 }
 
 .story-title-group .eyebrow {
-  color: var(--color-accent-secondary);
+  color: var(--color-accent);
   font-size: .61rem;
 }
 
@@ -3066,7 +3070,7 @@ section[id] {
 
 .story-details dt {
   margin-bottom: .45rem;
-  color: var(--color-accent-secondary);
+  color: var(--color-accent);
   font-size: .59rem;
   font-weight: 700;
   letter-spacing: .1em;
@@ -3686,7 +3690,7 @@ section[id] {
   overflow: hidden;
   border-color: var(--color-border);
   border-radius: 2rem;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, .14);
+  box-shadow: var(--shadow-floating);
 }
 
 .hero-device__bezel {
@@ -3758,7 +3762,7 @@ section[id] {
   padding: .35rem .45rem;
   background: var(--color-surface);
   color: var(--color-text-secondary);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, .05);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-text) 5%, transparent);
   font: 600 clamp(.45rem, 1.3vw, .55rem)/1.2 var(--font-sans);
   white-space: nowrap;
   cursor: pointer;

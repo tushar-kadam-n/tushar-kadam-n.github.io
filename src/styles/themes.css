@@ -8,12 +8,13 @@
   --color-text: #0F172A;
   --color-text-primary: var(--color-text);
   --color-text-secondary: #475569;
-  --color-text-muted: #64748B;
+  --color-text-muted: #5B6575;
   --color-accent: #4F46E5;
   --color-accent-hover: #4338CA;
-  --color-accent-secondary: #0D9488;
-  --color-border: rgba(15, 23, 42, 0.08);
-  --color-divider: rgba(15, 23, 42, 0.08);
+  --color-accent-foreground: #FFFFFF;
+  --color-accent-secondary: #0D766E;
+  --color-border: rgba(15, 23, 42, 0.10);
+  --color-divider: rgba(15, 23, 42, 0.10);
   --color-input: #FFFFFF;
   --color-hover: #EEF0FF;
   --color-active: #E0E7FF;
@@ -88,6 +89,7 @@
     --color-text-muted: #94A3B8;
     --color-accent: #818CF8;
     --color-accent-hover: #A5B4FC;
+    --color-accent-foreground: #0B0F17;
     --color-accent-secondary: #2DD4BF;
     --color-border: rgba(148, 163, 184, 0.14);
     --color-divider: rgba(148, 163, 184, 0.14);
@@ -120,6 +122,7 @@
   --color-text-muted: #94A3B8;
   --color-accent: #818CF8;
   --color-accent-hover: #A5B4FC;
+  --color-accent-foreground: #0B0F17;
   --color-accent-secondary: #2DD4BF;
   --color-border: rgba(148, 163, 184, 0.14);
   --color-divider: rgba(148, 163, 184, 0.14);
@@ -263,11 +266,7 @@ a {
 
 .button--primary {
   background: var(--color-accent);
-  color: #fff;
-}
-
-:root[data-theme='dark'] .button--primary {
-  color: #0B0F17;
+  color: var(--color-accent-foreground);
 }
 
 .button--primary:hover {
