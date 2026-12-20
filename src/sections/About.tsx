@@ -12,6 +12,8 @@ function About() {
     >
       <Container className="about-layout">
         <Reveal>
+          <span className="hero-aside__index">02 / 07</span>
+
           <SectionHeading
             eyebrow="A little about me"
             title="Software should feel simple, even when the work behind it isn’t."

@@ -18,8 +18,8 @@ function Reveal({ children, className = "", delay = 0 }: RevealProps) {
       whileInView="visible"
       viewport={{ once: true, amount: 0.16 }}
       transition={{
-        duration: reducedMotion ? 0 : 0.5,
-        ease: "easeOut",
+        duration: reducedMotion ? 0 : 0.44,
+        ease: [0.22, 1, 0.36, 1],
         delay: reducedMotion ? 0 : delay,
       }}
     >

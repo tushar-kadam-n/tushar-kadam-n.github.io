@@ -5,7 +5,10 @@ export function createAnimationVariants(reducedMotion: boolean) {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { duration: reducedMotion ? 0 : 0.45, ease: "easeOut" },
+      transition: {
+        duration: reducedMotion ? 0 : 0.4,
+        ease: [0.22, 1, 0.36, 1],
+      },
     },
   };
 
@@ -14,14 +17,17 @@ export function createAnimationVariants(reducedMotion: boolean) {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: reducedMotion ? 0 : 0.5, ease: "easeOut" },
+      transition: {
+        duration: reducedMotion ? 0 : 0.44,
+        ease: [0.22, 1, 0.36, 1],
+      },
     },
   };
 
   const staggerChildren: Variants = {
     hidden: {},
     visible: {
-      transition: { staggerChildren: reducedMotion ? 0 : 0.1 },
+      transition: { staggerChildren: reducedMotion ? 0 : 0.075 },
     },
   };
 

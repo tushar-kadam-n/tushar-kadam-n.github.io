@@ -29,7 +29,7 @@ function Projects() {
               description="A couple of personal builds exploring full-stack application development."
               titleId="projects-heading"
             />
-            <span className="section-index">05 — PERSONAL WORK</span>
+            <span className="section-index">06 — PERSONAL WORK</span>
           </div>
         </Reveal>
         <div className="project-list">
@@ -44,7 +44,25 @@ function Projects() {
               >
                 <span className="project-number">{project.number}</span>
                 <div className="project-main">
-                  <h3>{project.name}</h3>
+                  <div className="project-heading">
+                    <h3>{project.name}</h3>
+                    <div className="project-heading__meta">
+                      <span className="ai-development-tag">
+                        <span aria-hidden="true">AI</span>
+                        AI-Assisted Development
+                      </span>
+                      <a
+                        className="project-link"
+                        href={project.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View ${project.name} repository on GitHub`}
+                      >
+                        <span>View repository</span>
+                        <ArrowUpRight aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
                   <p>{project.description}</p>
                   <ul
                     className="project-stack"
@@ -80,7 +98,10 @@ function Projects() {
                       height: isExpanded ? "auto" : 0,
                       opacity: isExpanded ? 1 : 0,
                     }}
-                    transition={{ duration: reducedMotion ? 0 : 0.22 }}
+                    transition={{
+                      duration: reducedMotion ? 0 : 0.28,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   >
                     <div className="project-detail-copy">
                       <p className="eyebrow">Development approach</p>
@@ -91,24 +112,6 @@ function Projects() {
                     </span>
                   </motion.div>
                 </div>
-                <a
-                  className="project-link"
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`View ${project.name} repository on GitHub`}
-                >
-                  <div className="flex flex-col gap-2">
-                    <span className="ai-development-tag">
-                      <span aria-hidden="true">AI</span>
-                      AI-Assisted Development
-                    </span>
-                    <div className="flex flex-row gap-2 justify-end items-center">
-                      <span>View repository</span>
-                      <ArrowUpRight aria-hidden="true" />
-                    </div>
-                  </div>
-                </a>
               </Reveal>
             );
           })}

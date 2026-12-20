@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { THEME_STORAGE_KEY, ThemeContext, type Theme } from "./theme-context";
 
 interface ThemeProviderProps {
@@ -7,16 +7,36 @@ interface ThemeProviderProps {
 
 function readStoredTheme(): Theme {
   try {
-    return localStorage.getItem(THEME_STORAGE_KEY) === "dark"
-      ? "dark"
-      : "light";
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === "dark" || stored === "light") return stored;
   } catch {
-    return "light";
+    // Fall back to the operating system preference when storage is unavailable.
   }
+  return window.matchMedia?.("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
 }
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(readStoredTheme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  useEffect(() => {
+    let hasSavedChoice = false;
+    try {
+      hasSavedChoice = localStorage.getItem(THEME_STORAGE_KEY) !== null;
+    } catch {
+      // Storage may be disabled; keep following the system preference.
+    }
+    if (hasSavedChoice) return;
+    const preference = window.matchMedia("(prefers-color-scheme: dark)");
+    const updateTheme = (event: MediaQueryListEvent) => setTheme(event.matches ? "dark" : "light");
+    preference.addEventListener("change", updateTheme);
+    return () => preference.removeEventListener("change", updateTheme);
+  }, []);
 
   const toggleTheme = useCallback(() => {
     setTheme((currentTheme) => {

@@ -105,10 +105,13 @@ function Navbar() {
             <motion.nav
               className="mobile-nav"
               aria-label="Mobile navigation"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: reducedMotion ? 0 : 0.2 }}
+              initial={{ opacity: 0, height: 0, y: reducedMotion ? 0 : -4 }}
+              animate={{ opacity: 1, height: "auto", y: 0 }}
+              exit={{ opacity: 0, height: 0, y: reducedMotion ? 0 : -4 }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.24,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
               <Container className="mobile-nav__links">{links()}</Container>
             </motion.nav>

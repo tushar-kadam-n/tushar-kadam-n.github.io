@@ -26,7 +26,7 @@ function EngineeringStories() {
               description="A few practical problems from production mobile development, and the changes made to address them."
               titleId="stories-heading"
             />
-            <span className="section-index">04 — FIELD NOTES</span>
+            <span className="section-index">05 — FIELD NOTES</span>
           </div>
         </Reveal>
         <div className="story-list">
@@ -49,6 +49,34 @@ function EngineeringStories() {
                   <span className="story-title-group">
                     <span className="eyebrow">{story.category}</span>
                     <span className="story-title">{story.title}</span>
+                    <span className="story-summary">{story.problem}</span>
+                  </span>
+                  <span
+                    className={`story-visual story-visual--${story.id}`}
+                    aria-hidden="true"
+                  >
+                    {story.id === "list-performance" && (
+                      <>
+                        <span>ROW</span>
+                        <i />
+                        <i />
+                        <b>ONE MODAL</b>
+                      </>
+                    )}
+                    {story.id === "timezone-display" && (
+                      <>
+                        <b>UTC</b>
+                        <i />
+                        <span>LOCAL TIME</span>
+                      </>
+                    )}
+                    {story.id === "offline-access" && (
+                      <>
+                        <b>REALM</b>
+                        <i />
+                        <span>LOCAL CACHE</span>
+                      </>
+                    )}
                   </span>
                   <ChevronDown className="story-chevron" aria-hidden="true" />
                 </button>
@@ -62,8 +90,43 @@ function EngineeringStories() {
                     height: isOpen ? "auto" : 0,
                     opacity: isOpen ? 1 : 0,
                   }}
-                  transition={{ duration: reducedMotion ? 0 : 0.24 }}
+                  transition={{
+                    duration: reducedMotion ? 0 : 0.3,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                 >
+                  <div
+                    className={`story-visual story-visual--expanded story-visual--${story.id}`}
+                    aria-hidden="true"
+                  >
+                    {story.id === "list-performance" && (
+                      <>
+                        <span>FLATLIST ROWS</span>
+                        <i />
+                        <i />
+                        <i />
+                        <b>ONE SHARED MODAL</b>
+                      </>
+                    )}
+                    {story.id === "timezone-display" && (
+                      <>
+                        <b>UTC VALUE</b>
+                        <i />
+                        <span>FRONTEND CONVERSION</span>
+                        <i />
+                        <span>LOCAL DISPLAY</span>
+                      </>
+                    )}
+                    {story.id === "offline-access" && (
+                      <>
+                        <b>REALM</b>
+                        <i />
+                        <span>LOCAL CACHE</span>
+                        <i />
+                        <span>OFFLINE ACCESS</span>
+                      </>
+                    )}
+                  </div>
                   <dl className="story-details">
                     <div>
                       <dt>Problem</dt>

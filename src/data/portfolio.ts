@@ -52,6 +52,8 @@ export const expertiseCategories: ExpertiseCategory[] = [
       "REST services, OCR, biometric authentication, and maps/location integrations in production work.",
     items: [
       { name: "REST API integration", context: "Professional experience" },
+      { name: "Axios", context: "Additional toolkit" },
+      { name: "Navigation", context: "Additional toolkit" },
       { name: "Biometrics", context: "Professional experience" },
       { name: "OCR", context: "Professional experience" },
       { name: "Maps & location", context: "Professional experience" },
