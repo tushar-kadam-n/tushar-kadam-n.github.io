@@ -18,7 +18,7 @@ import Container from "../components/ui/Container";
 import Section from "../components/ui/Section";
 import { createAnimationVariants } from "../styles/animations";
 
-const heroPhotoSrc = "/profile-photo.jpeg";
+const heroPhotoSrc = "/profile-photo.png";
 const resumeHref = "/Tushar-Kadam-CV.pdf";
 
 function Hero() {
@@ -71,24 +71,57 @@ function Hero() {
                 decoding="async"
                 fetchPriority="high"
               />
-              <div className="hero-identity__details flex flex-col items-start gap-3">
-                <p className="hero-identity__name m-0">Tushar Kadam</p>
-                <a
-                  className="button button--secondary hero-resume"
-                  href={resumeHref}
-                  download="Tushar-Kadam-CV.pdf"
+              <div className="hero-identity__details">
+                <div className="hero-identity__heading">
+                  <p className="hero-identity__name">Tushar Kadam</p>
+                </div>
+                <motion.p
+                  className="eyebrow hero-kicker"
+                  variants={variants.slideUp}
                 >
-                  Download CV <Download size={16} aria-hidden="true" />
-                </a>
+                  <span className="status-mark" aria-hidden="true" />
+                  <span>Software Developer</span>
+                </motion.p>
+                <motion.div
+                  className="hero-role"
+                  variants={variants.slideUp}
+                >
+                  <p className="hero-role__title">React Native Developer</p>
+                  <span className="hero-availability">Immediate joiner</span>
+                </motion.div>
+                <motion.div
+                  className="hero-secondary-actions"
+                  variants={variants.slideUp}
+                >
+                  <a
+                    className="hero-resume"
+                    href={resumeHref}
+                    download="Tushar-Kadam-CV.pdf"
+                  >
+                    Download CV <Download size={16} aria-hidden="true" />
+                  </a>
+                  <a
+                    className="hero-social-link"
+                    href="https://github.com/tushar-kadam-n"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Code2 aria-hidden="true" /> GitHub{" "}
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                  <a
+                    className="hero-social-link"
+                    href="https://linkedin.com/in/tushar-kadam-n"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <BriefcaseBusiness aria-hidden="true" /> LinkedIn{" "}
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </motion.div>
               </div>
             </div>
           </motion.div>
-
-          <motion.p className="eyebrow hero-kicker" variants={variants.slideUp}>
-            <span className="status-mark" aria-hidden="true" />
-            <span>Software Developer /</span>
-            <span className="hero-kicker__primary">React Native Developer</span>
-          </motion.p>
 
           <motion.h1
             id="hero-title"
@@ -109,41 +142,13 @@ function Hero() {
             clean architecture, thoughtful integrations, and smooth user
             experiences.
           </motion.p>
+
           <motion.div className="hero-actions" variants={variants.slideUp}>
             <a className="button button--primary" href="#expertise">
               Explore expertise <ArrowDownRight size={16} aria-hidden="true" />
             </a>
             <a className="text-link" href="#experience">
               View experience <ArrowDownRight size={15} aria-hidden="true" />
-            </a>
-          </motion.div>
-          <motion.div
-            className="hero-secondary-actions"
-            variants={variants.slideUp}
-          >
-            <a className="hero-shortcut" href="#projects">
-              Personal projects
-            </a>
-            <a className="hero-shortcut" href="#contact">
-              Contact
-            </a>
-            <a
-              className="hero-social-link"
-              href="https://github.com/tushar-kadam-n"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Code2 aria-hidden="true" /> GitHub{" "}
-              <ArrowUpRight aria-hidden="true" />
-            </a>
-            <a
-              className="hero-social-link"
-              href="https://linkedin.com/in/tushar-kadam-n"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <BriefcaseBusiness aria-hidden="true" /> LinkedIn{" "}
-              <ArrowUpRight aria-hidden="true" />
             </a>
           </motion.div>
         </motion.div>

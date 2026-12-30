@@ -19,7 +19,6 @@ function ThemeToggle() {
       ) : (
         <Sun aria-hidden="true" />
       )}
-      <span>{theme === "light" ? "Dark mode" : "Light mode"}</span>
     </button>
   );
 }

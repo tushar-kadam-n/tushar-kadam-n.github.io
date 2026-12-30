@@ -40,7 +40,10 @@ export const expertiseCategories: ExpertiseCategory[] = [
       { name: "Redux", context: "Professional experience" },
       { name: "Realm", context: "Professional experience" },
       { name: "Local caching", context: "Professional experience" },
-      { name: "React Query", context: "Additional toolkit" },
+      {
+        name: "React Query",
+        context: "Professional experience",
+      },
     ],
   },
   {
@@ -52,8 +55,8 @@ export const expertiseCategories: ExpertiseCategory[] = [
       "REST services, OCR, biometric authentication, and maps/location integrations in production work.",
     items: [
       { name: "REST API integration", context: "Professional experience" },
-      { name: "Axios", context: "Additional toolkit" },
-      { name: "Navigation", context: "Additional toolkit" },
+      { name: "Axios", context: "Professional experience" },
+      { name: "Navigation", context: "Professional experience" },
       { name: "Biometrics", context: "Professional experience" },
       { name: "OCR", context: "Professional experience" },
       { name: "Maps & location", context: "Professional experience" },

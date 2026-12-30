@@ -6,18 +6,6 @@ import SectionHeading from "../components/ui/SectionHeading";
 
 const education = [
   {
-    year: "2018",
-    qualification: "SSC — 10th Standard",
-    institution: "Parle Tilak Vidyalaya",
-    metadata: ["SSC Board", "91%"],
-  },
-  {
-    year: "2020",
-    qualification: "HSC — 12th Standard",
-    institution: "Sathaye College",
-    metadata: ["Science · HSC Board", "71%"],
-  },
-  {
     year: "2024",
     qualification: "Bachelor of Engineering",
     institution: "Rizvi College of Engineering . University of Mumbai",
@@ -26,6 +14,18 @@ const education = [
       "May 2024 · CGPA 9.28",
     ],
     rank: "3rd rank in final year",
+  },
+  {
+    year: "2020",
+    qualification: "HSC — 12th Standard",
+    institution: "Sathaye College",
+    metadata: ["Science · HSC Board", "71%"],
+  },
+  {
+    year: "2018",
+    qualification: "SSC — 10th Standard",
+    institution: "Parle Tilak Vidyalaya",
+    metadata: ["SSC Board", "91%"],
   },
 ];
 
@@ -44,6 +44,10 @@ function EducationAchievements() {
             title="Learning & milestones"
             titleId="credentials-heading"
           />
+          <p className="credentials-intro__copy">
+            An engineering foundation that shaped how I solve problems, design
+            systems, and build dependable mobile products.
+          </p>
         </Reveal>
 
         <div className="credentials-content">

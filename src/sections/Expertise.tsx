@@ -641,60 +641,6 @@ function Expertise() {
             </div>
           </div>
         </div>
-
-        <div
-          className="expertise-context-key"
-          aria-label="Quick links by experience context"
-        >
-          <a
-            className={activeJump === "experience" ? "is-active" : ""}
-            href="#experience"
-            aria-current={activeJump === "experience" ? "location" : undefined}
-          >
-            <BriefcaseBusiness aria-hidden="true" />
-            Professional experience
-          </a>
-          <a
-            className={activeJump === "projects" ? "is-active" : ""}
-            href="#projects"
-            aria-current={activeJump === "projects" ? "location" : undefined}
-          >
-            <FolderKanban aria-hidden="true" />
-            Personal projects
-          </a>
-          <a
-            className={
-              activeJump === "expertise-capability-full-stack-title"
-                ? "is-active"
-                : ""
-            }
-            href="#expertise-capability-full-stack-title"
-            aria-current={
-              activeJump === "expertise-capability-full-stack-title"
-                ? "location"
-                : undefined
-            }
-          >
-            <Wrench aria-hidden="true" />
-            Additional toolkit
-          </a>
-          <a
-            className={
-              activeJump === "expertise-capability-ai-assisted-title"
-                ? "is-active"
-                : ""
-            }
-            href="#expertise-capability-ai-assisted-title"
-            aria-current={
-              activeJump === "expertise-capability-ai-assisted-title"
-                ? "location"
-                : undefined
-            }
-          >
-            <Sparkles aria-hidden="true" />
-            AI-assisted workflow
-          </a>
-        </div>
       </Container>
     </Section>
   );
