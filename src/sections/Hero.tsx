@@ -82,12 +82,8 @@ function Hero() {
                   <span className="status-mark" aria-hidden="true" />
                   <span>Software Developer</span>
                 </motion.p>
-                <motion.div
-                  className="hero-role"
-                  variants={variants.slideUp}
-                >
+                <motion.div className="hero-role" variants={variants.slideUp}>
                   <p className="hero-role__title">React Native Developer</p>
-                  <span className="hero-availability">Immediate joiner</span>
                 </motion.div>
                 <motion.div
                   className="hero-secondary-actions"

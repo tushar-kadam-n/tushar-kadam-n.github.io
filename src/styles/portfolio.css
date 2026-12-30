@@ -322,17 +322,6 @@ section[id] {
   stroke-width: 1.8;
 }
 
-.hero-secondary-actions .hero-shortcut {
-  text-decoration: none;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .22em;
-}
-
-.hero-secondary-actions .hero-shortcut:hover,
-.hero-secondary-actions .hero-shortcut:focus-visible {
-  text-decoration-line: underline;
-}
-
 .hero-aside {
   width: 100%;
   max-width: 28rem;
@@ -3586,10 +3575,6 @@ section[id] {
 .section-index,
 .hero-aside__index {
   font-variant-numeric: tabular-nums;
-}
-
-.expertise-capability__toggle svg {
-  color: var(--color-accent);
 }
 
 .site-header .theme-toggle {
