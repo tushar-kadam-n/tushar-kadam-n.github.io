@@ -1,16 +1,14 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { ReactNode } from "react";
 import {
   Boxes,
-  BriefcaseBusiness,
   Bug,
   Cable,
   ChevronDown,
   Code2,
   Database,
   Fingerprint,
-  FolderKanban,
   Gauge,
   ListChecks,
   MapPin,
@@ -18,7 +16,6 @@ import {
   ShieldCheck,
   Smartphone,
   Sparkles,
-  Wrench,
   Workflow,
   WifiOff,
   type LucideIcon,
@@ -172,29 +169,6 @@ function CapabilityDisclosure({
 }
 
 function Expertise() {
-  const [activeJump, setActiveJump] = useState<string | null>(null);
-  useEffect(() => {
-    const targets = [
-      "experience",
-      "projects",
-      "expertise-capability-full-stack-title",
-      "expertise-capability-ai-assisted-title",
-    ]
-      .map((id) => document.getElementById(id))
-      .filter((target): target is HTMLElement => target !== null);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActiveJump(visible.target.id);
-      },
-      { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.25, 0.5] },
-    );
-    targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
-  }, []);
-
   const mobile = expertiseCategories.find(({ id }) => id === "mobile");
   const stateData = expertiseCategories.find(({ id }) => id === "state-data");
   const integrations = expertiseCategories.find(
